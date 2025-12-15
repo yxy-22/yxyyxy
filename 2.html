@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人介绍 | 前端风格</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 头部样式 */
+        .header {
+            background: linear-gradient(90deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        
+        .header .title {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        /* 主要内容区域 */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+        
+        /* 左侧边栏 */
+        .sidebar {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #4a6491;
+            display: block;
+            margin: 0 auto 1.5rem;
+        }
+        
+        /* 联系信息 */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .contact-item:hover {
+            background: #f0f5ff;
+        }
+        
+        .contact-item i {
+            width: 30px;
+            color: #4a6491;
+            font-size: 1.2rem;
+        }
+        
+        /* 技能条 */
+        .skill {
+            margin-bottom: 1.2rem;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+        
+        .skill-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, #4a6491, #6a8bc5);
+            border-radius: 5px;
+        }
+        
+        /* 右侧内容 */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            border-left: 5px solid #4a6491;
+            padding-left: 15px;
+            margin-bottom: 1.2rem;
+            font-size: 1.6rem;
+        }
+        
+        /* 时间线 */
+        .timeline-item {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid #4a6491;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #4a6491;
+        }
+        
+        .timeline-date {
+            color: #4a6491;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        /* 兴趣图标 */
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        
+        .interest-item {
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+            padding: 1rem;
+            border-radius: 10px;
+            background: #f8fafc;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .interest-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(74, 100, 145, 0.15);
+        }
+        
+        .interest-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: #4a6491;
+        }
+        
+    
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <header class="header">
+        <h1>杨秀勇</h1>
+        <p class="title">大数据学生</p>
+        <p style="margin-top: 1rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+            专注于创造直观、高效的用户界面，热爱将复杂问题转化为简洁优雅的解决方案
+        </p>
+    </header>
+    
+    <div class="container">
+        
+        <aside class="sidebar">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="个人照片" class="profile-img">
+            
+            <h2 style="margin-top: 1.5rem; color: #2c3e50;">联系信息</h2>
+            <div class="contact-info" style="margin-top: 1rem;">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>3041568350@qq.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+86 15585938878</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <span>github.com/zhangming</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>贵州, 中国</span>
+                </div>
+            </div>
+            
+            <h2 style="margin-top: 2rem; color: #2c3e50;">专业技能</h2>
+            <div class="skills" style="margin-top: 1rem;">
+                <div class="skill">
+                    <div class="skill-name">
+                        <span>HTML/CSS</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 95%;"></div>
+                    </div>
+                </div>
+                <div class="skill">
+                    <div class="skill-name">
+                        <span>JavaScript</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <div class="skill">
+                    <div class="skill-name">
+                        <span>Vue.js</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="skill">
+                    <div class="skill-name">
+                        <span>UI/UX设计</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- 右侧主要内容 -->
+        <main class="main-content">
+            <!-- 个人简介 -->
+            <section class="card">
+                <h2>个人简介</h2>
+                <p>拥有5年前端开发经验，专注于现代Web技术。擅长将设计转化为高性能、响应式的用户界面。在上一家公司主导了多个大型项目的前端架构，将页面加载速度提升了40%。</p>
+                <p style="margin-top: 1rem;">热衷于探索新技术，定期在技术社区分享经验。相信优秀的代码不仅是功能的实现，更是艺术与工程的结合。</p>
+            </section>
+            
+            <!-- 工作经历 -->
+            <section class="card">
+                <h2>工作经历</h2>
+                <div class="timeline-item">
+                    <div class="timeline-date">2020.03 - 至今</div>
+                    <h3>高级前端工程师 | 某科技公司</h3>
+                    <p>负责公司核心产品的前端架构设计与开发，带领5人前端团队，引入微前端架构，提升开发效率30%。</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2018.07 - 2020.02</div>
+                    <h3>前端开发工程师 | 某互联网公司</h3>
+                    <p>参与多个B端和C端项目开发，主导移动端H5应用开发，实现跨平台兼容性优化。</p>
+                </div>
+            </section>
+            
+            <!-- 兴趣爱好 -->
+            <section class="card">
+                <h2>兴趣爱好</h2>
+                <p>工作之外，我通过这些活动保持创造力和学习热情：</p>
+                <div class="interests">
+                    <div class="interest-item">
+                        <div class="interest-icon">📚</div>
+                        <div>技术阅读</div>
+                        <div style="font-size: 0.85rem; color: #666; margin-top: 0.3rem;">前沿技术</div>
+                    </div>
+                    <div class="interest-item">
+                        <div class="interest-icon">🎮</div>
+                        <div>独立游戏</div>
+                        <div style="font-size: 0.85rem; color: #666; margin-top: 0.3rem;">设计分析</div>
+                    </div>
+                    <div class="interest-item">
+                        <div class="interest-icon">🚴</div>
+                        <div>城市骑行</div>
+                        <div style="font-size: 0.85rem; color: #666; margin-top: 0.3rem;">探索城市</div>
+                    </div>
+                    <div class="interest-item">
+                        <div class="interest-icon">🎸</div>
+                        <div>吉他</div>
+                        <div style="font-size: 0.85rem; color: #666; margin-top: 0.3rem;">民谣/指弹</div>
+                    </div>
+                    <div class="interest-item">
+                        <div class="interest-icon">📷</div>
+                        <div>摄影</div>
+                        <div style="font-size: 0.85rem; color: #666; margin-top: 0.3rem;">街拍/建筑</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <footer style="text-align: center; margin-top: 3rem; padding: 1.5rem; color: #666; font-size: 0.9rem;">
+        <p>© 2023 杨秀勇 | 最后更新: 2023年10月 | 本页面使用纯HTML/CSS实现</p>
+    </footer>
+</body>
+</html>
